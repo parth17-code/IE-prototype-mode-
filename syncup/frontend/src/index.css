@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-body bg-surface-50 text-gray-800;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(110,100,247,.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(251,191,36,.04) 0%, transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 { @apply font-display; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-ink-300; }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink-600 text-white
+           font-body font-medium text-sm shadow-glow-sm
+           hover:bg-ink-500 active:scale-95
+           transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
+           bg-white border border-gray-200 text-gray-700
+           font-body font-medium text-sm
+           hover:border-ink-300 hover:text-ink-600 active:scale-95
+           transition-all duration-150 shadow-card;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
+           bg-red-50 border border-red-200 text-red-600
+           font-body font-medium text-sm
+           hover:bg-red-100 active:scale-95
+           transition-all duration-150;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg
+           text-gray-500 text-sm font-medium
+           hover:bg-gray-100 hover:text-gray-700 active:scale-95
+           transition-all duration-150;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-card p-5 animate-fade-up;
+  }
+  .card-hover {
+    @apply card hover:border-ink-200 hover:shadow-glow-sm transition-all duration-200;
+  }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white
+           font-body text-sm text-gray-800 placeholder:text-gray-400
+           focus:outline-none focus:ring-2 focus:ring-ink-500/30 focus:border-ink-400
+           transition-all duration-150;
+  }
+  .label {
+    @apply block text-xs font-medium text-gray-500 mb-1.5 uppercase tracking-wide;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium font-body;
+  }
+}
+
+/* ── Animations stagger helpers ── */
+.stagger-1 { animation-delay: .05s; }
+.stagger-2 { animation-delay: .10s; }
+.stagger-3 { animation-delay: .15s; }
+.stagger-4 { animation-delay: .20s; }
+.stagger-5 { animation-delay: .25s; }
+
+/* ── Kanban columns ── */
+.kanban-col {
+  @apply flex flex-col gap-3 min-h-48;
+}
